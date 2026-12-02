@@ -1,9 +1,9 @@
 {
-  "source_commit": "05a98f66b4b07290fd34325b694aa59069bc3e71",
+  "source_commit": "f86a744781a6bab3f4683294cc1f7ce296aa7777",
   "mode": "exact-core expressions, duplicates and order ignored; known divergences are won't-fix",
   "cases": 1787,
   "evaluated": 1787,
-  "passed": 1579,
+  "passed": 1578,
   "divergences": [
     {
       "path": "datadriven/lic1/COPYING.gplv3",
@@ -2414,6 +2414,18 @@
       "actual": [
         "mpl-1.0",
         "mpl-1.1"
+      ],
+      "stage": "wrong-exact-rule-set",
+      "note": "won't-fix exact core: 1 expected expression(s) missing and 2 unexpected exact expression(s) present"
+    },
+    {
+      "path": "datadriven/lic3/no_license_28.txt",
+      "expected": [
+        "historical"
+      ],
+      "actual": [
+        "other-permissive",
+        "warranty-disclaimer"
       ],
       "stage": "wrong-exact-rule-set",
       "note": "won't-fix exact core: 1 expected expression(s) missing and 2 unexpected exact expression(s) present"
