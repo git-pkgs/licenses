@@ -356,6 +356,7 @@ func scanRepository(
 
 	outcomes := scanFiles(ctx, matcher, discovery.tasks, options)
 	expressions := make(map[string]*expressionRecord)
+	jarLayout := hasJarManifest(root)
 	for outcome := range outcomes {
 		if outcome.scanned {
 			report.Summary.FilesScanned++
@@ -405,7 +406,7 @@ func scanRepository(
 				report.Summary.FilesWithClues++
 			}
 			report.Files = append(report.Files, file)
-			addExpressionRecords(expressions, file)
+			addExpressionRecords(expressions, file, jarLayout)
 		}
 	}
 	if err := ctx.Err(); err != nil {
@@ -1323,8 +1324,12 @@ func compareMatchRecords(first, second matchRecord) int {
 	return strings.Compare(string(first.Method), string(second.Method))
 }
 
-func addExpressionRecords(expressions map[string]*expressionRecord, file fileRecord) {
-	root := isRootExpressionFile(file)
+func addExpressionRecords(
+	expressions map[string]*expressionRecord,
+	file fileRecord,
+	jarLayout bool,
+) {
+	root := isRootExpressionFile(file, jarLayout)
 	for _, detection := range file.Detections {
 		record := expressions[detection.Expression]
 		if record == nil {
@@ -1340,9 +1345,26 @@ func addExpressionRecords(expressions map[string]*expressionRecord, file fileRec
 	}
 }
 
-func isRootExpressionFile(file fileRecord) bool {
-	return pathDepth(file.Path) == 1 &&
-		(len(file.Roles) != 0 || isReadmeFile(file.Path))
+func isRootExpressionFile(file fileRecord, jarLayout bool) bool {
+	if len(file.Roles) == 0 && !isReadmeFile(file.Path) {
+		return false
+	}
+	switch pathDepth(file.Path) {
+	case 1:
+		return true
+	case 2:
+		// A jar keeps its own license and notice files in META-INF/.
+		return jarLayout && pathpkg.Dir(filepath.ToSlash(filepath.Clean(file.Path))) == "META-INF"
+	default:
+		return false
+	}
+}
+
+// hasJarManifest reports whether root is a directory holding an extracted
+// jar, which is what puts files directly inside META-INF/ at the root.
+func hasJarManifest(root string) bool {
+	info, err := os.Lstat(filepath.Join(root, "META-INF", "MANIFEST.MF"))
+	return err == nil && info.Mode().IsRegular()
 }
 
 func isReadmeFile(filePath string) bool {
