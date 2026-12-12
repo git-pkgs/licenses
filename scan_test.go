@@ -400,7 +400,7 @@ func TestIdentificationRecordsAndSummary(t *testing.T) {
 	}
 
 	expressions := make(map[string]*expressionRecord)
-	addExpressionRecords(expressions, file)
+	addExpressionRecords(expressions, file, false)
 	for _, detection := range file.Detections {
 		record := expressions[detection.Expression]
 		if record == nil || record.Identification != detection.Identification {
@@ -450,7 +450,7 @@ func TestExpressionRootClassification(t *testing.T) {
 			}},
 		},
 	} {
-		addExpressionRecords(expressions, file)
+		addExpressionRecords(expressions, file, false)
 	}
 
 	if record := expressions["MIT"]; record == nil || !record.Root || record.Files != 2 {
@@ -461,6 +461,70 @@ func TestExpressionRootClassification(t *testing.T) {
 	}
 	if record := expressions["BSD-2-Clause"]; record == nil || record.Root {
 		t.Errorf("BSD expression = %#v, want ordinary-file expression", record)
+	}
+}
+
+func TestExpressionRootClassificationJarLayout(t *testing.T) {
+	t.Parallel()
+
+	files := []fileRecord{
+		{Path: "META-INF/LICENSE.txt", Roles: []string{"license"}},
+		{Path: "META-INF/NOTICE.txt", Roles: []string{"notice"}},
+		{Path: "META-INF/maven/commons-io/commons-io/pom.xml", Roles: []string{"license"}},
+		{Path: "META-INF/licenses/LICENSE", Roles: []string{"license"}},
+		{Path: "META-INF/Example.class"},
+		{Path: "nested/LICENSE", Roles: []string{"license"}},
+	}
+	for _, jarLayout := range []bool{true, false} {
+		for i, file := range files {
+			want := jarLayout && i < 2
+			if got := isRootExpressionFile(file, jarLayout); got != want {
+				t.Errorf("isRootExpressionFile(%q, jarLayout=%v) = %v, want %v", file.Path, jarLayout, got, want)
+			}
+		}
+	}
+}
+
+func TestScanRepositoryJarMetaInfLicenseIsRoot(t *testing.T) {
+	t.Parallel()
+
+	for _, tt := range []struct {
+		name     string
+		manifest bool
+		wantRoot bool
+	}{
+		{"extracted jar", true, true},
+		{"no manifest", false, false},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			root := t.TempDir()
+			writeTestFile(t, filepath.Join(root, "META-INF", "LICENSE.txt"), projectLicense(t))
+			writeTestFile(t, filepath.Join(root, "META-INF", "maven", "g", "a", "LICENSE"), projectLicense(t))
+			if tt.manifest {
+				writeTestFile(t, filepath.Join(root, "META-INF", "MANIFEST.MF"), []byte("Manifest-Version: 1.0\n"))
+			}
+
+			report, err := scanRepository(
+				context.Background(),
+				newTestMatcher(t),
+				root,
+				defaultTestScanOptions(),
+				testScannerVersion,
+			)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var record *expressionRecord
+			for i := range report.Expressions {
+				if report.Expressions[i].Expression == "MIT" {
+					record = &report.Expressions[i]
+				}
+			}
+			if record == nil || record.Root != tt.wantRoot || record.Files != 2 {
+				t.Errorf("MIT expression = %#v, want root %v with two files", record, tt.wantRoot)
+			}
+		})
 	}
 }
 
