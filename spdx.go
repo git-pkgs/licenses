@@ -1,7 +1,6 @@
 package licenses
 
 import (
-	"bytes"
 	"cmp"
 	"slices"
 	"sort"
@@ -266,19 +265,13 @@ func removeMatches(result *Result, remove func(Match) bool) bool {
 // indexSPDXAnchor returns the next offset at which the four bytes SPDX begin,
 // case-insensitively, or -1.
 func indexSPDXAnchor(input []byte, from int) int {
-	for offset := from; offset+4 <= len(input); {
-		relative := bytes.IndexAny(input[offset:], "sS")
-		if relative < 0 {
-			return -1
+	for offset := from; offset+4 <= len(input); offset++ {
+		if (input[offset] == 's' || input[offset] == 'S') &&
+			lowerASCII(input[offset+1]) == 'p' &&
+			lowerASCII(input[offset+2]) == 'd' &&
+			lowerASCII(input[offset+3]) == 'x' {
+			return offset
 		}
-		anchor := offset + relative
-		if anchor+4 <= len(input) &&
-			lowerASCII(input[anchor+1]) == 'p' &&
-			lowerASCII(input[anchor+2]) == 'd' &&
-			lowerASCII(input[anchor+3]) == 'x' {
-			return anchor
-		}
-		offset = anchor + 1
 	}
 	return -1
 }
