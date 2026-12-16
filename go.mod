@@ -5,7 +5,7 @@ go 1.27
 require (
 	github.com/git-pkgs/magic v0.6.0
 	github.com/git-pkgs/manifests v0.15.0
-	github.com/git-pkgs/spdx v0.3.6
+	github.com/git-pkgs/spdx v0.3.7
 	gopkg.in/yaml.v3 v3.0.1
 )
 
