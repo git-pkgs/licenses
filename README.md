@@ -220,6 +220,10 @@ rebuilds the vocabulary, token IDs, and automaton from the selected rules.
 The complete stopword list and SPDX mappings are retained so query tokenization
 and SPDX identifier resolution remain available.
 
+A license or rule that ScanCode marks `is_deprecated` is left out when a
+current rule has the same token sequence, so that text is reported under the
+current expression. Pass `-with-deprecated` to keep those records.
+
 Add `-omit-automaton` to leave the Aho-Corasick automaton out of the file. It
 is most of the corpus size and is rebuilt from the rule tokens when the corpus
 is read, so detection results are unchanged while loading takes longer. At the

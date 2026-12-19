@@ -3,6 +3,7 @@ package main
 
 import (
 	"bytes"
+	"encoding/binary"
 	"encoding/hex"
 	"errors"
 	"flag"
@@ -56,10 +57,11 @@ func main() {
 	versionFile := flag.String("version-file", "CORPUS_VERSION", "pinned corpus version file")
 	ruleFlags := flag.String("rule-flags", "all", "comma-separated rule flags: text,notice,tag,reference,intro,clue,false-positive,required-phrase,continuous,deprecated; all includes every rule")
 	omitAutomaton := flag.Bool("omit-automaton", false, "leave the automaton out of the index so it is rebuilt on load; smaller output, slower startup")
+	withDeprecated := flag.Bool("with-deprecated", false, "keep deprecated licenses and rules that have the same tokens as a current rule")
 	flag.Parse()
 
 	started := time.Now()
-	if err := run(*scancode, *versionFile, *output, *ruleFlags, *omitAutomaton); err != nil {
+	if err := run(*scancode, *versionFile, *output, *ruleFlags, *omitAutomaton, *withDeprecated); err != nil {
 		fmt.Fprintln(os.Stderr, "corpusgen:", err)
 		os.Exit(1)
 	}
@@ -71,7 +73,7 @@ func main() {
 	fmt.Printf("wrote %s (%d bytes) in %s\n", *output, info.Size(), time.Since(started).Round(time.Millisecond))
 }
 
-func run(scancode, versionFile, output, ruleFlags string, omitAutomaton bool) error {
+func run(scancode, versionFile, output, ruleFlags string, omitAutomaton, withDeprecated bool) error {
 	flags, err := parseRuleFlags(ruleFlags)
 	if err != nil {
 		return err
@@ -86,7 +88,7 @@ func run(scancode, versionFile, output, ruleFlags string, omitAutomaton bool) er
 	if err := verifyCheckout(scancode, version.Commit); err != nil {
 		return err
 	}
-	index, err := buildIndex(scancode, version, flags)
+	index, err := buildIndex(scancode, version, flags, withDeprecated)
 	if err != nil {
 		return err
 	}
@@ -191,7 +193,7 @@ func parseRuleFlags(value string) (uint16, error) {
 	return mask, nil
 }
 
-func buildIndex(root string, version sourceVersion, ruleFlags uint16) (corpus.Index, error) {
+func buildIndex(root string, version sourceVersion, ruleFlags uint16, withDeprecated bool) (corpus.Index, error) {
 	dataRoot := filepath.Join(root, "src", "licensedcode", "data")
 	stopwords, err := loadStopwords(filepath.Join(root, "src", "licensedcode", "stopwords.py"))
 	if err != nil {
@@ -213,6 +215,12 @@ func buildIndex(root string, version sourceVersion, ruleFlags uint16) (corpus.In
 	records := make([]corpus.Rule, 0, len(licenses)+len(rules))
 	records = append(records, licenses...)
 	records = append(records, rules...)
+	if !withDeprecated && ruleFlags&corpus.FlagDeprecated == 0 {
+		records, err = dropSupersededDeprecated(records, stopwords)
+		if err != nil {
+			return corpus.Index{}, err
+		}
+	}
 	// A zero mask selects all rules, including those without category flags.
 	if ruleFlags != 0 {
 		records = slices.DeleteFunc(records, func(rule corpus.Rule) bool {
@@ -282,6 +290,47 @@ func buildIndex(root string, version sourceVersion, ruleFlags uint16) (corpus.In
 		SPDXKeys:     spdxKeys,
 		ReportingIDs: reportingIDs,
 	}, nil
+}
+
+// dropSupersededDeprecated removes deprecated records whose token sequence is
+// also that of a current rule. Both would match the same text, and the
+// deprecated one reports a retired key. Deprecated records without such a
+// rule are kept: ScanCode leaves them out of its index, but they are the only
+// exact match for their text.
+func dropSupersededDeprecated(records []corpus.Rule, stopwords []string) ([]corpus.Rule, error) {
+	texts := make([][]byte, len(records))
+	for index := range records {
+		texts[index] = records[index].Text
+	}
+	vocabulary, err := tokenize.NewVocabularyWithStopwords(texts, stopwords)
+	if err != nil {
+		return nil, fmt.Errorf("build vocabulary: %w", err)
+	}
+	sequences := make([]string, len(records))
+	current := make(map[string]struct{})
+	for index := range records {
+		ids := vocabulary.TokenizeIDs(records[index].Text).IDs
+		if len(ids) == 0 {
+			continue
+		}
+		var key []byte
+		for _, id := range ids {
+			key = binary.AppendUvarint(key, uint64(id))
+		}
+		sequences[index] = string(key)
+		if records[index].Flags&corpus.FlagDeprecated == 0 {
+			current[sequences[index]] = struct{}{}
+		}
+	}
+	kept := records[:0]
+	for index := range records {
+		_, superseded := current[sequences[index]]
+		if records[index].Flags&corpus.FlagDeprecated != 0 && superseded {
+			continue
+		}
+		kept = append(kept, records[index])
+	}
+	return kept, nil
 }
 
 func loadStopwords(path string) ([]string, error) {
