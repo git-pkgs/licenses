@@ -86,7 +86,7 @@ func TestRunNormalizesUppercaseCommit(t *testing.T) {
 			}
 
 			outputPath := filepath.Join(base, "corpus.bin.gz")
-			if err := run(root, versionPath, outputPath, "all", false); err != nil {
+			if err := run(root, versionPath, outputPath, "all", false, false); err != nil {
 				t.Fatal(err)
 			}
 			output, err := os.Open(outputPath)
@@ -106,7 +106,7 @@ func TestRunNormalizesUppercaseCommit(t *testing.T) {
 			}
 
 			omittedPath := filepath.Join(base, "omitted.bin.gz")
-			if err := run(root, versionPath, omittedPath, "all", true); err != nil {
+			if err := run(root, versionPath, omittedPath, "all", true, false); err != nil {
 				t.Fatal(err)
 			}
 			omittedData, err := os.ReadFile(omittedPath)
@@ -457,7 +457,7 @@ func TestBuildFilteredIndex(t *testing.T) {
 		{"text and notice", corpus.FlagLicenseText | corpus.FlagLicenseNotice, 2},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			index, err := buildIndex(root, version, test.flags)
+			index, err := buildIndex(root, version, test.flags, false)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -494,7 +494,7 @@ func TestBuildFilteredIndex(t *testing.T) {
 			if err := corpus.Write(&first, index); err != nil {
 				t.Fatal(err)
 			}
-			rebuilt, err := buildIndex(root, version, test.flags)
+			rebuilt, err := buildIndex(root, version, test.flags, false)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -531,7 +531,71 @@ func TestBuildFilteredIndex(t *testing.T) {
 			}
 		})
 	}
-	if _, err := buildIndex(root, version, corpus.FlagLicenseClue); err == nil {
+	if _, err := buildIndex(root, version, corpus.FlagLicenseClue, false); err == nil {
 		t.Fatal("accepted an empty selection")
+	}
+}
+
+func TestBuildIndexDropsSupersededDeprecated(t *testing.T) {
+	t.Parallel()
+	root := t.TempDir()
+	for name, data := range map[string]string{
+		"stopwords.py":              "STOPWORDS = frozenset({\n    'quot',\n})\n",
+		"data/licenses/mit.LICENSE": "---\nkey: mit\nspdx_license_key: MIT\n---\nalpha beta\n",
+		"data/licenses/old.LICENSE": "---\nkey: old\nis_deprecated: yes\n---\ngamma delta epsilon\n",
+		"data/rules/current.RULE":   "---\nlicense_expression: mit\nis_license_notice: yes\n---\nGamma, delta quot epsilon.\n",
+		"data/rules/retired.RULE":   "---\nlicense_expression: mit\nis_license_notice: yes\nis_deprecated: yes\n---\nzeta eta theta\n",
+	} {
+		path := filepath.Join(root, "src", "licensedcode", name)
+		if err := os.MkdirAll(filepath.Dir(path), directoryMode); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(data), fileMode); err != nil {
+			t.Fatal(err)
+		}
+	}
+	version := sourceVersion{Version: "test", Commit: "test-commit"}
+	ruleIDs := func(index corpus.Index) []string {
+		ids := make([]string, len(index.Rules))
+		for i, rule := range index.Rules {
+			ids[i] = rule.ID
+		}
+		return ids
+	}
+
+	index, err := buildIndex(root, version, 0, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := ruleIDs(index), []string{"current.RULE", "mit.LICENSE", "retired.RULE"}; !slices.Equal(got, want) {
+		t.Fatalf("default rules = %v, want %v", got, want)
+	}
+	var data bytes.Buffer
+	if err := corpus.Write(&data, index); err != nil {
+		t.Fatal(err)
+	}
+	matcher, err := licenses.NewFromReader(&data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	result, err := matcher.Match(context.Background(), []byte("gamma delta epsilon"))
+	if err != nil || len(result.Detections) != 1 || result.Detections[0].Expression != "MIT" {
+		t.Fatalf("result = %#v, error = %v", result, err)
+	}
+
+	all := []string{"current.RULE", "mit.LICENSE", "old.LICENSE", "retired.RULE"}
+	index, err = buildIndex(root, version, 0, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := ruleIDs(index); !slices.Equal(got, all) {
+		t.Fatalf("with deprecated rules = %v, want %v", got, all)
+	}
+	index, err = buildIndex(root, version, corpus.FlagDeprecated, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := ruleIDs(index), []string{"old.LICENSE", "retired.RULE"}; !slices.Equal(got, want) {
+		t.Fatalf("deprecated selection = %v, want %v", got, want)
 	}
 }
