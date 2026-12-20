@@ -3,7 +3,7 @@
   "mode": "exact-core expressions, duplicates and order ignored; known divergences are won't-fix",
   "cases": 1787,
   "evaluated": 1787,
-  "passed": 1578,
+  "passed": 1601,
   "divergences": [
     {
       "path": "datadriven/lic1/COPYING.gplv3",
@@ -149,54 +149,6 @@
       "note": "won't-fix exact core: 1 expected expression(s) missing and 3 unexpected exact expression(s) present"
     },
     {
-      "path": "datadriven/lic1/classworlds.txt",
-      "expected": [
-        "dom4j"
-      ],
-      "actual": [
-        "classworlds"
-      ],
-      "exact_expected": [
-        "dom4j"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
-      "path": "datadriven/lic1/config.guess-gpl2.txt",
-      "expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "actual": [
-        "free-unknown",
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0"
-      ],
-      "exact_expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
-      "path": "datadriven/lic1/config.guess-gpl3.txt",
-      "expected": [
-        "gpl-3.0-plus WITH autoconf-simple-exception",
-        "warranty-disclaimer"
-      ],
-      "actual": [
-        "free-unknown",
-        "gpl-3.0-plus WITH autoconf-simple-exception"
-      ],
-      "exact_expected": [
-        "gpl-3.0-plus WITH autoconf-simple-exception",
-        "warranty-disclaimer"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
       "path": "datadriven/lic1/cpl-1.0_in_html.html",
       "expected": [
         "cpl-1.0"
@@ -265,89 +217,6 @@
       ],
       "stage": "partial-exact-rule-set",
       "note": "won't-fix exact core: 1 expected expression(s) had no exact match"
-    },
-    {
-      "path": "datadriven/lic1/eclipse-openj9.LICENSE",
-      "expected": [
-        "((epl-2.0 OR apache-2.0) OR (gpl-2.0 WITH classpath-exception-2.0 AND gpl-2.0 WITH openjdk-exception)) AND unicode AND public-domain AND mit AND zlib AND zlib",
-        "epl-2.0 OR apache-2.0",
-        "mit",
-        "public-domain",
-        "unicode",
-        "zlib"
-      ],
-      "actual": [
-        "((epl-2.0 OR apache-2.0) OR (gpl-2.0 WITH classpath-exception-2.0 AND gpl-2.0 WITH openjdk-exception)) AND unicode AND public-domain AND mit AND zlib AND zlib",
-        "epl-2.0 OR apache-2.0",
-        "mit",
-        "public-domain",
-        "unicode",
-        "unicode-data-software",
-        "zlib"
-      ],
-      "exact_expected": [
-        "((epl-2.0 OR apache-2.0) OR (gpl-2.0 WITH classpath-exception-2.0 AND gpl-2.0 WITH openjdk-exception)) AND unicode AND public-domain AND mit AND zlib AND zlib",
-        "epl-2.0 OR apache-2.0",
-        "mit",
-        "public-domain",
-        "unicode",
-        "zlib"
-      ],
-      "stage": "filter-retained",
-      "note": "won't-fix exact core: the filter retained 1 unexpected expression(s)"
-    },
-    {
-      "path": "datadriven/lic1/eclipse-openj9_html.html",
-      "expected": [
-        "(epl-2.0 OR apache-2.0 OR (gpl-2.0 WITH classpath-exception-2.0 AND gpl-2.0 WITH openjdk-exception)) AND bsd-new AND mit AND gpl-3.0-plus WITH autoconf-simple-exception",
-        "bsd-new",
-        "epl-2.0 OR apache-2.0",
-        "epl-2.0 OR apache-2.0 OR gpl-2.0 WITH classpath-exception-2.0 OR gpl-2.0 WITH openjdk-exception",
-        "gpl-3.0-plus WITH autoconf-simple-exception",
-        "mit",
-        "public-domain",
-        "unicode",
-        "zlib"
-      ],
-      "actual": [
-        "(epl-2.0 OR apache-2.0 OR (gpl-2.0 WITH classpath-exception-2.0 AND gpl-2.0 WITH openjdk-exception)) AND bsd-new AND mit AND gpl-3.0-plus WITH autoconf-simple-exception",
-        "bsd-new",
-        "epl-2.0 OR apache-2.0",
-        "epl-2.0 OR apache-2.0 OR gpl-2.0 WITH classpath-exception-2.0 OR gpl-2.0 WITH openjdk-exception",
-        "gpl-3.0-plus WITH autoconf-simple-exception",
-        "mit",
-        "public-domain",
-        "unicode",
-        "unicode-data-software",
-        "zlib"
-      ],
-      "exact_expected": [
-        "(epl-2.0 OR apache-2.0 OR (gpl-2.0 WITH classpath-exception-2.0 AND gpl-2.0 WITH openjdk-exception)) AND bsd-new AND mit AND gpl-3.0-plus WITH autoconf-simple-exception",
-        "bsd-new",
-        "epl-2.0 OR apache-2.0",
-        "epl-2.0 OR apache-2.0 OR gpl-2.0 WITH classpath-exception-2.0 OR gpl-2.0 WITH openjdk-exception",
-        "gpl-3.0-plus WITH autoconf-simple-exception",
-        "mit",
-        "public-domain",
-        "unicode",
-        "zlib"
-      ],
-      "stage": "filter-retained",
-      "note": "won't-fix exact core: the filter retained 1 unexpected expression(s)"
-    },
-    {
-      "path": "datadriven/lic1/ecos_1.txt",
-      "expected": [
-        "gpl-2.0-plus WITH ecos-exception-2.0"
-      ],
-      "actual": [
-        "ecos"
-      ],
-      "exact_expected": [
-        "gpl-2.0-plus WITH ecos-exception-2.0"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
     },
     {
       "path": "datadriven/lic1/epl-2.0.html",
@@ -478,26 +347,6 @@
       ],
       "stage": "partial-exact-rule-set",
       "note": "won't-fix exact core: 1 expected expression(s) had no exact match"
-    },
-    {
-      "path": "datadriven/lic1/fsf-unlimited-no-warranty_with_line_numbers.pl",
-      "expected": [
-        "fsf-unlimited-no-warranty",
-        "gpl-2.0-plus",
-        "warranty-disclaimer"
-      ],
-      "actual": [
-        "free-unknown",
-        "fsf-unlimited-no-warranty",
-        "gpl-2.0-plus"
-      ],
-      "exact_expected": [
-        "fsf-unlimited-no-warranty",
-        "gpl-2.0-plus",
-        "warranty-disclaimer"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
     },
     {
       "path": "datadriven/lic1/gfdl-1.1-en_gnome_1.RULE",
@@ -649,91 +498,6 @@
       "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
     },
     {
-      "path": "datadriven/lic1/gpl-2.0-autoconf.txt",
-      "expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "actual": [
-        "free-unknown",
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0"
-      ],
-      "exact_expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
-      "path": "datadriven/lic1/gpl-2.0-autoconf_1.txt",
-      "expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "actual": [
-        "free-unknown",
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0"
-      ],
-      "exact_expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
-      "path": "datadriven/lic1/gpl-2.0-autoconf_2.txt",
-      "expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "actual": [
-        "free-unknown",
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0"
-      ],
-      "exact_expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
-      "path": "datadriven/lic1/gpl-2.0-autoconf_3.txt",
-      "expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "actual": [
-        "free-unknown",
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0"
-      ],
-      "exact_expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
-      "path": "datadriven/lic1/gpl-2.0-autoconf_4.txt",
-      "expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "actual": [
-        "free-unknown",
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0"
-      ],
-      "exact_expected": [
-        "gpl-2.0-plus WITH autoconf-simple-exception-2.0",
-        "warranty-disclaimer"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
       "path": "datadriven/lic1/gpl-2.0-plus_1.txt",
       "expected": [
         "gpl-2.0-plus"
@@ -805,23 +569,6 @@
       ],
       "stage": "wrong-exact-rule-set",
       "note": "won't-fix exact core: 1 expected expression(s) missing and 4 unexpected exact expression(s) present"
-    },
-    {
-      "path": "datadriven/lic1/gpl-2.0_and_lgpl-2.0.txt",
-      "expected": [
-        "gpl-2.0 AND lgpl-2.1",
-        "lance-norskog-license"
-      ],
-      "actual": [
-        "free-unknown",
-        "gpl-2.0 AND lgpl-2.1"
-      ],
-      "exact_expected": [
-        "gpl-2.0 AND lgpl-2.1",
-        "lance-norskog-license"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
     },
     {
       "path": "datadriven/lic1/gpl-2.0_and_lgpl-2.1_and_mpl-1.1_2.txt",
@@ -1144,12 +891,12 @@
         "pcre",
         "proprietary-license",
         "public-domain",
-        "slf4j-2005",
         "sun-rpc",
         "sunpro",
         "unicode-mappings",
         "unknown-license-reference",
         "warranty-disclaimer",
+        "x11",
         "x11-fsf",
         "x11-lucent",
         "x11-tiff",
@@ -1208,8 +955,8 @@
         "x11-tiff",
         "zlib"
       ],
-      "stage": "mixed",
-      "note": "won't-fix exact core: 1 missing expression(s) matched exactly and 1 had no exact match"
+      "stage": "partial-exact-rule-set",
+      "note": "won't-fix exact core: 1 expected expression(s) had no exact match"
     },
     {
       "path": "datadriven/lic2/aladdin-md5_and_not_rsa-md5.txt",
@@ -1611,20 +1358,6 @@
       "note": "won't-fix exact core: the filter retained 1 unexpected expression(s)"
     },
     {
-      "path": "datadriven/lic2/bsd-2-clause-netbsd.txt",
-      "expected": [
-        "bsd-simplified"
-      ],
-      "actual": [
-        "bsd-2-clause-netbsd"
-      ],
-      "exact_expected": [
-        "bsd-simplified"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
       "path": "datadriven/lic2/bsd-artwork.txt",
       "expected": [
         "bsd-artwork"
@@ -1769,39 +1502,6 @@
       "note": "won't-fix exact core: no exact match for 1 expected expression(s)"
     },
     {
-      "path": "datadriven/lic2/bsd-new_and_bsd-new_and_bsd-new_and_bsd-new_and_other_1.txt",
-      "expected": [
-        "bsd-new",
-        "carnegie-mellon-contributors",
-        "gpl-2.0-plus",
-        "historical",
-        "inner-net-2.0",
-        "lgpl-2.1-plus",
-        "unknown-license-reference"
-      ],
-      "actual": [
-        "bsd-intel",
-        "bsd-new",
-        "carnegie-mellon-contributors",
-        "gpl-2.0-plus",
-        "historical",
-        "inner-net-2.0",
-        "lgpl-2.1-plus",
-        "unknown-license-reference"
-      ],
-      "exact_expected": [
-        "bsd-new",
-        "carnegie-mellon-contributors",
-        "gpl-2.0-plus",
-        "historical",
-        "inner-net-2.0",
-        "lgpl-2.1-plus",
-        "unknown-license-reference"
-      ],
-      "stage": "filter-retained",
-      "note": "won't-fix exact core: the filter retained 1 unexpected expression(s)"
-    },
-    {
       "path": "datadriven/lic2/bsd-new_and_gpl-2.0-plus_and_mit_and_public-domain_and_other.txt",
       "expected": [
         "bsd-new",
@@ -1861,20 +1561,6 @@
       "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
     },
     {
-      "path": "datadriven/lic2/bsd-original-uc-1990.txt",
-      "expected": [
-        "bsla"
-      ],
-      "actual": [
-        "bsd-original-uc-1990"
-      ],
-      "exact_expected": [
-        "bsla"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
       "path": "datadriven/lic2/bsd-original-uc_and_bsd-original-uc_and_bsd-original-uc.txt",
       "expected": [
         "bsd-original-uc",
@@ -1915,42 +1601,6 @@
       ],
       "stage": "no-exact-match",
       "note": "won't-fix exact core: no exact match for 1 expected expression(s)"
-    },
-    {
-      "path": "datadriven/lic2/bsd-original_and_bsd-simplified_and_mit_and_mit_and_other.txt",
-      "expected": [
-        "bsd-original-uc",
-        "bsd-simplified",
-        "bsd-source-code",
-        "gpl-2.0",
-        "mit",
-        "unicode-mappings",
-        "x11-keith-packard",
-        "x11-opengroup"
-      ],
-      "actual": [
-        "bsd-2-clause-netbsd",
-        "bsd-original-uc",
-        "bsd-simplified",
-        "bsd-source-code",
-        "gpl-2.0",
-        "mit",
-        "unicode-mappings",
-        "x11-keith-packard",
-        "x11-opengroup"
-      ],
-      "exact_expected": [
-        "bsd-original-uc",
-        "bsd-simplified",
-        "bsd-source-code",
-        "gpl-2.0",
-        "mit",
-        "unicode-mappings",
-        "x11-keith-packard",
-        "x11-opengroup"
-      ],
-      "stage": "filter-retained",
-      "note": "won't-fix exact core: the filter retained 1 unexpected expression(s)"
     },
     {
       "path": "datadriven/lic2/bsd-original_twice.txt",
@@ -2196,7 +1846,6 @@
       ],
       "actual": [
         "beerware",
-        "bsd-2-clause-netbsd",
         "bsd-credit",
         "bsd-new",
         "bsd-simplified",
@@ -2215,31 +1864,7 @@
         "public-domain"
       ],
       "stage": "wrong-exact-rule-set",
-      "note": "won't-fix exact core: 1 expected expression(s) missing and 2 unexpected exact expression(s) present"
-    },
-    {
-      "path": "datadriven/lic3/libgcj.so.10.0.0.strings.txt",
-      "expected": [
-        "classpath-exception-2.0",
-        "gpl-2.0-plus WITH classpath-exception-2.0",
-        "unicode",
-        "warranty-disclaimer"
-      ],
-      "actual": [
-        "classpath-exception-2.0",
-        "free-unknown",
-        "gpl-2.0-plus WITH classpath-exception-2.0",
-        "unicode",
-        "warranty-disclaimer"
-      ],
-      "exact_expected": [
-        "classpath-exception-2.0",
-        "gpl-2.0-plus WITH classpath-exception-2.0",
-        "unicode",
-        "warranty-disclaimer"
-      ],
-      "stage": "filter-retained",
-      "note": "won't-fix exact core: the filter retained 1 unexpected expression(s)"
+      "note": "won't-fix exact core: 1 expected expression(s) missing and 1 unexpected exact expression(s) present"
     },
     {
       "path": "datadriven/lic3/long-s3cli-0.0.53-linux-amd64.go",
@@ -2311,13 +1936,14 @@
         "other-copyleft"
       ],
       "actual": [
+        "other-copyleft",
         "other-permissive"
       ],
       "exact_expected": [
         "other-copyleft"
       ],
-      "stage": "mixed",
-      "note": "won't-fix exact core: 1 missing expression(s) matched exactly and 1 had no exact match"
+      "stage": "wrong-exact-rule-set",
+      "note": "won't-fix exact core: 1 expected expression(s) missing and 1 unexpected exact expression(s) present"
     },
     {
       "path": "datadriven/lic3/mentalis.txt",
@@ -2444,20 +2070,6 @@
       ],
       "stage": "filter-retained",
       "note": "won't-fix exact core: the filter retained 1 unexpected expression(s)"
-    },
-    {
-      "path": "datadriven/lic3/nunit-v2.txt",
-      "expected": [
-        "zlib-acknowledgement"
-      ],
-      "actual": [
-        "nunit-v2"
-      ],
-      "exact_expected": [
-        "zlib-acknowledgement"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
     },
     {
       "path": "datadriven/lic3/nvidia-cuda.txt",
@@ -2890,46 +2502,6 @@
       "note": "won't-fix exact core: 1 expected expression(s) missing and 4 unexpected exact expression(s) present"
     },
     {
-      "path": "datadriven/lic4/openssh.LICENSE",
-      "expected": [
-        "bsd-new",
-        "bsd-new AND other-permissive",
-        "bsd-original-uc",
-        "bsd-simplified",
-        "gary-s-brown",
-        "openssh",
-        "other-permissive",
-        "public-domain",
-        "public-domain-disclaimer",
-        "ssh-keyscan"
-      ],
-      "actual": [
-        "bsd-new",
-        "bsd-new AND other-permissive",
-        "bsd-original-uc",
-        "bsd-simplified",
-        "gary-s-brown",
-        "openssh",
-        "other-permissive",
-        "public-domain",
-        "public-domain-disclaimer"
-      ],
-      "exact_expected": [
-        "bsd-new",
-        "bsd-new AND other-permissive",
-        "bsd-original-uc",
-        "bsd-simplified",
-        "gary-s-brown",
-        "openssh",
-        "other-permissive",
-        "public-domain",
-        "public-domain-disclaimer",
-        "ssh-keyscan"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
       "path": "datadriven/lic4/openssh_1.RULE",
       "expected": [
         "bsd-original-uc",
@@ -2949,7 +2521,8 @@
         "openssh",
         "other-permissive",
         "public-domain",
-        "public-domain-disclaimer"
+        "public-domain-disclaimer",
+        "ssh-keyscan"
       ],
       "exact_expected": [
         "bsd-original-uc",
@@ -2961,8 +2534,8 @@
         "public-domain-disclaimer",
         "ssh-keyscan"
       ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
+      "stage": "filter-retained",
+      "note": "won't-fix exact core: the filter retained 1 unexpected expression(s)"
     },
     {
       "path": "datadriven/lic4/plantuml_license_notice.txt",
@@ -3330,34 +2903,6 @@
       "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
     },
     {
-      "path": "datadriven/lic4/sun-proprietary-jdk.txt",
-      "expected": [
-        "proprietary-license"
-      ],
-      "actual": [
-        "sun-proprietary-jdk"
-      ],
-      "exact_expected": [
-        "proprietary-license"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
-      "path": "datadriven/lic4/sun-proprietary-jdk_1.txt",
-      "expected": [
-        "proprietary-license"
-      ],
-      "actual": [
-        "sun-proprietary-jdk"
-      ],
-      "exact_expected": [
-        "proprietary-license"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
-    },
-    {
       "path": "datadriven/lic4/unicode-tou.txt",
       "expected": [
         "unicode-tou"
@@ -3388,20 +2933,6 @@
       ],
       "stage": "filter-retained",
       "note": "won't-fix exact core: the filter retained 2 unexpected expression(s)"
-    },
-    {
-      "path": "datadriven/lic4/zlib.ads",
-      "expected": [
-        "gpl-2.0-plus WITH ada-linking-exception"
-      ],
-      "actual": [
-        "gpl-2.0-plus-ada"
-      ],
-      "exact_expected": [
-        "gpl-2.0-plus WITH ada-linking-exception"
-      ],
-      "stage": "filter-suppressed",
-      "note": "won't-fix exact core: the filter suppressed 1 expected expression(s) that matched exactly"
     }
   ]
 }
