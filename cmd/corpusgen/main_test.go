@@ -591,6 +591,13 @@ func TestBuildIndexDropsSupersededDeprecated(t *testing.T) {
 	if got := ruleIDs(index); !slices.Equal(got, all) {
 		t.Fatalf("with deprecated rules = %v, want %v", got, all)
 	}
+	index, err = buildIndex(root, version, corpus.FlagLicenseText, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := ruleIDs(index), []string{"mit.LICENSE", "old.LICENSE"}; !slices.Equal(got, want) {
+		t.Fatalf("text selection = %v, want %v", got, want)
+	}
 	index, err = buildIndex(root, version, corpus.FlagDeprecated, false)
 	if err != nil {
 		t.Fatal(err)

@@ -215,12 +215,6 @@ func buildIndex(root string, version sourceVersion, ruleFlags uint16, withDeprec
 	records := make([]corpus.Rule, 0, len(licenses)+len(rules))
 	records = append(records, licenses...)
 	records = append(records, rules...)
-	if !withDeprecated && ruleFlags&corpus.FlagDeprecated == 0 {
-		records, err = dropSupersededDeprecated(records, stopwords)
-		if err != nil {
-			return corpus.Index{}, err
-		}
-	}
 	// A zero mask selects all rules, including those without category flags.
 	if ruleFlags != 0 {
 		records = slices.DeleteFunc(records, func(rule corpus.Rule) bool {
@@ -228,6 +222,14 @@ func buildIndex(root string, version sourceVersion, ruleFlags uint16, withDeprec
 		})
 		if len(records) == 0 {
 			return corpus.Index{}, errors.New("no rules match the selected rule flags")
+		}
+	}
+	// Runs after the selection so a deprecated record is only dropped for a
+	// rule that is written.
+	if !withDeprecated && ruleFlags&corpus.FlagDeprecated == 0 {
+		records, err = dropSupersededDeprecated(records, stopwords)
+		if err != nil {
+			return corpus.Index{}, err
 		}
 	}
 	slices.SortFunc(records, func(first, second corpus.Rule) int {
