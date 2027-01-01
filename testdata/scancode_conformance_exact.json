@@ -1,9 +1,9 @@
 {
-  "source_commit": "f86a744781a6bab3f4683294cc1f7ce296aa7777",
+  "source_commit": "aba57c86d585b79edaee9fb3a3ec0e64c9930c95",
   "mode": "exact-core expressions, duplicates and order ignored; known divergences are won't-fix",
-  "cases": 1787,
-  "evaluated": 1787,
-  "passed": 1601,
+  "cases": 1788,
+  "evaluated": 1788,
+  "passed": 1602,
   "divergences": [
     {
       "path": "datadriven/lic1/COPYING.gplv3",
